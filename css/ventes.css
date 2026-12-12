@@ -1,0 +1,160 @@
+/* ==========================================================================
+   GRAPHIQUE 1 : BAR CHART RACE — ÉVOLUTION DES VENTES CUMULÉES (PC & MOBILE)
+   ========================================================================== */
+
+#ventes {
+  scroll-margin-top: 84px;
+  background: transparent;
+}
+
+.sales-race-box {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+/* Zone SVG D3.js */
+#sales-chart {
+  width: 100%;
+  overflow: visible;
+  text-align: left;
+}
+
+#sales-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Menu de contrôle aligné à gauche sous l'axe 0 M */
+.sales-controls {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  margin: 24px 0 0 16px;
+  background-color: var(--bg-forest, #0E3D29);
+  border: 1.5px solid rgba(230, 194, 128, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.sales-btn {
+  min-width: 112px;
+  background: transparent;
+  color: var(--text-cream, #DDD3B4);
+  border: 1px solid transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sales-btn:hover:not(.is-active) {
+  color: var(--gold-primary, #E6C280);
+  background-color: rgba(230, 194, 128, 0.12);
+  border-color: rgba(230, 194, 128, 0.25);
+}
+
+.sales-btn.is-active {
+  background-color: var(--gold-primary, #E6C280);
+  color: var(--bg-forest, #0E3D29);
+  border-color: var(--gold-primary, #E6C280);
+  box-shadow: 0 2px 10px rgba(230, 194, 128, 0.35);
+}
+
+/* Axe supérieur doré (Police Cinzel) */
+.sales-axis path.domain {
+  stroke: var(--gold-primary, #E6C280);
+  stroke-width: 2px;
+}
+
+.sales-axis .tick line {
+  stroke: rgba(230, 194, 128, 0.16);
+  stroke-dasharray: 3 3;
+}
+
+.sales-axis .tick text {
+  fill: var(--text-cream, #DDD3B4);
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Barres pleines */
+.race-rect {
+  fill-opacity: 1;
+  stroke: none;
+}
+
+/* Titres des jeux (Police The Wild Breath of Zelda) */
+.sales-bar-title {
+  font-family: 'The Wild Breath of Zelda', 'Cinzel', serif;
+  font-weight: normal;
+  fill: var(--text-light, #F4F7F6);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  stroke: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+/* Valeurs chiffrées (Police Cinzel) */
+.sales-value-label {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  fill: var(--text-cream, #DDD3B4);
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+/* Grande année en filigrane en bas à droite (Police Triforce) */
+.sales-big-year {
+  font-family: 'Triforce', 'Cinzel', serif;
+  font-weight: normal;
+  fill: var(--gold-primary, #E6C280);
+  fill-opacity: 0.35;
+  letter-spacing: 0.06em;
+  text-anchor: end;
+  stroke: none;
+  pointer-events: none;
+}
+
+/* Adaptation Mobile */
+@media (max-width: 768px) {
+  #ventes {
+    scroll-margin-top: 70px;
+  }
+
+  .sales-race-box {
+    text-align: center;
+  }
+
+  .sales-controls {
+    display: inline-flex;
+    width: 100%;
+    max-width: 310px;
+    gap: 3px;
+    padding: 4px;
+    margin: 18px auto 0;
+  }
+
+  .sales-btn {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 6px 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+}

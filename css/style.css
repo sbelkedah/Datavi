@@ -1,0 +1,1386 @@
+/* ==========================================================================
+   THE LEGEND OF DATA (1986–2026) — FEUILLE DE STYLE COMPLÈTE (DESKTOP & MOBILE)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Polices Cinzel locales (dossier fonts/) */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('fonts/Cinzel-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('fonts/Cinzel-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('fonts/Cinzel-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('fonts/CinzelDecorative-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('fonts/CinzelDecorative-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('fonts/CinzelDecorative-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Polices décoratives Zelda locales (dossier fonts/) */
+@font-face {
+  font-family: 'The Wild Breath of Zelda';
+  src: url('fonts/The Wild Breath of Zelda.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Triforce';
+  src: url('fonts/Triforce.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+1. VARIABLES & CHARTE GRAPHIQUE
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs principales */
+  --bg-forest: #0E3D29;
+  --bg-dark: #06170B;
+  --bg-card: rgba(6, 23, 11, 0.92);
+  --gold-primary: #E6C280;
+  --gold-soft: rgba(230, 194, 128, 0.28);
+  --gold-glow: rgba(230, 194, 128, 0.45);
+  --text-cream: #DDD3B4;
+  --text-light: #F4F7F6;
+  --text-muted: #B8CBBF;
+  --text-sage: #6E947A;
+
+  /* Couleurs Triforce & Cartographie (Graphiques 2 & 4) */
+  --triforce-gold: #F59E0B;
+  --triforce-active: #D9531E;
+  --medallion-purple: #7C3AED;
+
+  /* Typographies */
+  --font-triforce: 'Triforce', 'Cinzel', serif;
+  --font-display: 'The Wild Breath of Zelda', 'Triforce', 'Cinzel', serif;
+  --font-title: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Dimensions & Espacements */
+  --container-max: 1240px;
+  --legal-max: 1160px;
+  --section-gap-desktop: 96px;
+  --section-gap-mobile: 64px;
+  --radius-card: 12px;
+}
+
+/* --------------------------------------------------------------------------
+2. RESET & BASE (VERT #0E3D29 UNIQUEMENT DANS LE CORPS PRINCIPAL)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+  font-size: 16px;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 108px;
+}
+
+body {
+  background-color: var(--bg-forest);
+  background-image: radial-gradient(circle at 50% 0%, rgba(24, 96, 65, 0.35) 0%, #0E3D29 65%);
+  color: var(--text-cream);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* --------------------------------------------------------------------------
+3. BARRE DE NAVIGATION (CONSERVE --bg-dark : #06170B)
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 96px;
+  background-color: var(--bg-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='70' viewBox='0 0 80 70'%3E%3Cg fill='none' stroke='%23E6C280' stroke-opacity='0.055' stroke-width='1'%3E%3Cpolygon points='40,4 57,33 23,33'/%3E%3Cpolygon points='23,33 40,62 6,62'/%3E%3Cpolygon points='57,33 74,62 40,62'/%3E%3C/g%3E%3C/svg%3E");
+  border-bottom: 1px solid rgba(230, 194, 128, 0.32);
+}
+
+.navbar-inner {
+  width: 100%;
+  height: 100%;
+  padding: 0 48px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-left: -14px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.navbar-logo img {
+  height: 118px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.navbar-logo:hover img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 12px var(--gold-glow));
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  list-style: none;
+}
+
+.navbar-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  transition: transform 0.2s ease;
+}
+
+.navbar-links .nav-main {
+  font-family: var(--font-title);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-cream);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.navbar-links .nav-sub {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-sage);
+  transition: color 0.25s ease;
+}
+
+.navbar-links a:hover .nav-main,
+.navbar-links a.active .nav-main {
+  color: var(--gold-primary);
+  text-shadow: 0 0 12px var(--gold-glow);
+}
+
+.navbar-links a:hover .nav-sub,
+.navbar-links a.active .nav-sub {
+  color: var(--text-cream);
+}
+
+.navbar-burger {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navbar-burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--gold-primary);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+4. HERO & BANNIÈRE MOSAÏQUE 40 ANS (ÉCUSSON 100 % VISIBLE SANS ROGNAGE)
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-top: 36px;
+  text-align: center;
+}
+
+.hero-header {
+  max-width: 820px;
+  margin: 0 auto 28px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-family: var(--font-triforce);
+  font-size: clamp(2.4rem, 4.4vw, 3.7rem);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  color: var(--gold-primary);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.hero-banner-40 {
+  width: 100%;
+  height: clamp(250px, 31vw, 490px);
+  border-top: 2px solid var(--gold-primary);
+  border-bottom: 2px solid var(--gold-primary);
+  background-color: var(--bg-dark);
+  overflow: hidden;
+}
+
+.hero-banner-40 .mosaic-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+5. SECTION PROLOGUE (ENCADRÉ DORÉ + ILLUSTRATION LINK)
+   -------------------------------------------------------------------------- */
+.prologue-section {
+  padding: 56px 0 var(--section-gap-desktop);
+}
+
+.prologue-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.prologue-card {
+  position: relative;
+  background-color: var(--bg-dark);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 6px;
+  padding: 32px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.prologue-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(230, 194, 128, 0.35);
+  pointer-events: none;
+}
+
+.prologue-kicker {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-sage);
+  margin-bottom: 8px;
+}
+
+.prologue-title {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.prologue-text {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--text-cream);
+  text-align: left;
+}
+
+.prologue-visual {
+  position: relative;
+  height: 100%;
+  max-height: 300px;
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.prologue-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+6. BANDEROLES NARRATIVES DE TRANSITION (BORD À BORD SUR TOUS LES ÉCRANS)
+   -------------------------------------------------------------------------- */
+.story-banner {
+  width: 100%;
+  margin: 0 0 44px;
+  border-top: 2px solid var(--gold-primary);
+  border-bottom: 2px solid var(--gold-primary);
+  background-color: var(--bg-dark);
+  overflow: hidden;
+}
+
+.story-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+7. EN-TÊTES DE SECTIONS GRAPHIQUES
+   -------------------------------------------------------------------------- */
+.dataviz-section {
+  padding-top: 12px;
+  padding-bottom: var(--section-gap-desktop);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 36px;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+8. GRAPHIQUE 1 : ÉVOLUTION DES VENTES CUMULÉES
+   -------------------------------------------------------------------------- */
+.sales-chart {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.sales-axis-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 88px;
+  margin-right: 72px;
+  padding-bottom: 18px;
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-cream);
+}
+
+.sales-axis-top::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  height: 2px;
+  background-color: var(--gold-primary);
+}
+
+.sales-axis-tick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sales-axis-tick::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--gold-primary);
+  z-index: 2;
+}
+
+.sales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.sales-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.sales-game-logo {
+  width: 68px;
+  height: 36px;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.sales-bar-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.sales-bar {
+  height: 34px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.sales-row:hover .sales-bar {
+  transform: translateX(4px);
+  filter: brightness(1.1);
+}
+
+.sales-bar--botw  { background-color: var(--bar-botw); }
+.sales-bar--totk  { background-color: var(--bar-totk); }
+.sales-bar--tp    { background-color: var(--bar-tp); }
+.sales-bar--oot   { background-color: var(--bar-oot); }
+.sales-bar--loz1  { background-color: var(--bar-loz1); }
+.sales-bar--la    { background-color: var(--bar-la); }
+.sales-bar--ph    { background-color: var(--bar-ph); }
+.sales-bar--alttp { background-color: var(--bar-alttp); }
+.sales-bar--ww    { background-color: var(--bar-ww); }
+.sales-bar--loz2  { background-color: var(--bar-loz2); }
+.sales-bar--albw  { background-color: var(--bar-albw); }
+
+.sales-value {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-cream);
+  white-space: nowrap;
+}
+
+.sales-timeline-bottom {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.sales-timeline-label {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-cream);
+  margin-bottom: 10px;
+}
+
+.sales-timeline-line {
+  position: relative;
+  max-width: 760px;
+  height: 2px;
+  margin: 0 auto 10px;
+  background-color: var(--gold-primary);
+}
+
+.sales-timeline-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--gold-primary);
+}
+
+.sales-timeline-year {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-cream);
+}
+
+/* --------------------------------------------------------------------------
+9. GRAPHIQUE 2 : DURÉE DE VIE (PYRAMIDE TRIFORCE INTERACTIVE)
+   -------------------------------------------------------------------------- */
+.triforce-layout {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 240px 260px 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.triforce-character img {
+  width: 220px;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+}
+
+.triforce-tooltip {
+  align-self: start;
+  margin-top: 24px;
+  background-color: var(--bg-dark);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.triforce-tooltip-cover {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  border: 1px solid var(--gold-soft);
+}
+
+.triforce-tooltip-title {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: 4px;
+}
+
+.triforce-tooltip-hours {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-cream);
+}
+
+.triforce-tooltip-hours strong {
+  color: var(--text-light);
+}
+
+.triforce-pyramid-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.triforce-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  overflow: visible;
+}
+
+.triforce-tier {
+  fill: var(--triforce-gold);
+  stroke: var(--bg-forest);
+  stroke-width: 3px;
+  cursor: pointer;
+  transition: fill 0.2s ease, transform 0.2s ease;
+}
+
+.triforce-tier:hover,
+.triforce-tier.active {
+  fill: var(--triforce-active);
+}
+
+/* --------------------------------------------------------------------------
+10. GRAPHIQUE 3 : LES THÈMES LES PLUS ÉCOUTÉS (COURBE AUX RUBIS)
+   -------------------------------------------------------------------------- */
+.ost-wrapper {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.rupee-tooltip {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 340px;
+  background-color: var(--bg-dark);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: 8px;
+  padding: 16px 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.rupee-tooltip-icon {
+  width: 30px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.rupee-tooltip-title {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: 2px;
+}
+
+.rupee-tooltip-game {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-cream);
+  margin-bottom: 4px;
+}
+
+.rupee-tooltip-views {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.rupee-chart-area {
+  position: relative;
+  width: 100%;
+  padding-top: 48px;
+}
+
+.rupee-chart-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rupee-axis-line {
+  stroke: var(--gold-primary);
+  stroke-width: 1.5px;
+}
+
+.rupee-grid-line {
+  stroke: rgba(230, 194, 128, 0.16);
+  stroke-width: 1px;
+}
+
+.rupee-curve-line {
+  fill: none;
+  stroke: var(--gold-primary);
+  stroke-width: 2.2px;
+}
+
+.rupee-axis-text {
+  fill: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.rupee-node {
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.rupee-node:hover,
+.rupee-node.active {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 12px var(--gold-primary));
+}
+
+.koroks-deco {
+  position: absolute;
+  right: 0;
+  bottom: -48px;
+  width: 185px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+11. GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE
+   -------------------------------------------------------------------------- */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 36px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hyrule-map-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+  border: 1.5px solid var(--gold-soft);
+}
+
+.hyrule-map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.medallion-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.medallion-pin img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+}
+
+.medallion-pin:hover,
+.medallion-pin.active {
+  transform: translate(-50%, -50%) scale(1.16);
+  filter: drop-shadow(0 0 14px var(--gold-primary));
+  z-index: 5;
+}
+
+.medallion-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background-color: var(--bg-dark);
+  border: 1.5px solid var(--text-cream);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-card {
+  background-color: var(--bg-dark);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: var(--radius-card);
+  padding: 32px 34px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.location-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.location-card-kicker {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.location-card-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.location-card-icon {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.location-stats {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.location-stats li {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text-cream);
+}
+
+.location-stats li strong {
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.location-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.location-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #5B21B6 0%, var(--medallion-purple) 100%);
+  transition: width 0.35s ease;
+}
+
+/* --------------------------------------------------------------------------
+12. FOOTER : MENTIONS LÉGALES & DROITS D'AUTEUR (CONSERVE --bg-dark : #06170B)
+   -------------------------------------------------------------------------- */
+.footer-legal {
+  background-color: var(--bg-dark);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='70' viewBox='0 0 80 70'%3E%3Cg fill='none' stroke='%23E6C280' stroke-opacity='0.055' stroke-width='1'%3E%3Cpolygon points='40,4 57,33 23,33'/%3E%3Cpolygon points='23,33 40,62 6,62'/%3E%3Cpolygon points='57,33 74,62 40,62'/%3E%3C/g%3E%3C/svg%3E");
+  border-top: 2px solid var(--gold-primary);
+  padding: 72px 24px 88px;
+}
+
+.footer-header {
+  max-width: 820px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.footer-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.footer-kicker {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-sage);
+  margin-bottom: 14px;
+}
+
+.footer-intro {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-cream);
+  line-height: 1.6;
+}
+
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: var(--legal-max);
+  margin: 0 auto 24px;
+}
+
+.legal-card {
+  background-color: rgba(10, 41, 20, 0.35);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  backdrop-filter: blur(2px);
+}
+
+.legal-card-title {
+  font-family: var(--font-title);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.legal-card p {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-cream);
+  margin-bottom: 8px;
+}
+
+.legal-card p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-card strong {
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.legal-card a {
+  color: var(--gold-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.credits-card {
+  max-width: var(--legal-max);
+  margin: 0 auto;
+  background-color: rgba(10, 41, 20, 0.35);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  backdrop-filter: blur(2px);
+}
+
+.credits-card-title {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.credits-intro {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-cream);
+  margin-bottom: 24px;
+}
+
+.credits-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.credits-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+}
+
+.credits-table thead th {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-light);
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.credits-table tbody td {
+  padding: 14px 16px;
+  color: var(--text-cream);
+  border-bottom: 1px solid rgba(230, 194, 128, 0.14);
+  vertical-align: top;
+}
+
+.credits-table tbody td:first-child {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.credits-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+13. ADAPTATION RESPONSIVE TABLETTE & MOBILE (390 px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .navbar-inner {
+    padding: 0 24px 0 4px;
+  }
+
+  .navbar-logo {
+    margin-left: -10px;
+  }
+
+  .navbar-logo img {
+    height: 98px;
+  }
+
+  .navbar-links {
+    gap: 20px;
+  }
+
+  .navbar-links .nav-main {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 960px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 84px;
+  }
+
+  .navbar {
+    height: 72px;
+  }
+
+  .navbar-inner {
+    padding: 0 20px 0 4px;
+  }
+
+  .navbar-logo {
+    margin-left: -8px;
+  }
+
+  .navbar-logo img {
+    height: 86px;
+  }
+
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-dark);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='70' viewBox='0 0 80 70'%3E%3Cg fill='none' stroke='%23E6C280' stroke-opacity='0.055' stroke-width='1'%3E%3Cpolygon points='40,4 57,33 23,33'/%3E%3Cpolygon points='23,33 40,62 6,62'/%3E%3Cpolygon points='57,33 74,62 40,62'/%3E%3C/g%3E%3C/svg%3E");
+    border-bottom: 1.5px solid var(--gold-primary);
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+  }
+
+  .navbar-burger {
+    display: flex;
+  }
+
+  .prologue-grid,
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .prologue-visual {
+    max-height: 280px;
+  }
+
+  .triforce-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .triforce-tooltip {
+    order: 1;
+    width: 100%;
+    max-width: 440px;
+    margin-top: 0;
+  }
+
+  .triforce-pyramid-wrapper {
+    order: 2;
+    width: 100%;
+  }
+
+  .triforce-character {
+    order: 3;
+    align-self: flex-start;
+  }
+
+  .triforce-character img {
+    width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Hero & Bannière 40 ans adaptée mobile */
+  .hero {
+    padding-top: 26px;
+  }
+
+  .hero-header {
+    margin-bottom: 22px;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .hero-banner-40 {
+    height: 225px;
+  }
+
+  /* Prologue empilé */
+  .prologue-section {
+    padding: 40px 0 var(--section-gap-mobile);
+  }
+
+  .prologue-grid {
+    gap: 20px;
+  }
+
+  .prologue-card {
+    padding: 24px 20px;
+  }
+
+  .prologue-title {
+    font-size: 1.35rem;
+  }
+
+  .prologue-text {
+    font-size: 0.94rem;
+  }
+
+  .prologue-visual {
+    height: 225px;
+    max-height: 225px;
+  }
+
+  /* Banderoles narratives mobiles bord à bord */
+  .story-banner {
+    margin-bottom: 36px;
+  }
+
+  /* Sections graphiques */
+  .dataviz-section {
+    padding-bottom: var(--section-gap-mobile);
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+    padding: 0 8px;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+  }
+
+  /* Graphique 1 : Histogramme tactile mobile */
+  .sales-axis-top {
+    margin-left: 44px;
+    margin-right: 42px;
+    font-size: 0.72rem;
+  }
+
+  .sales-row {
+    grid-template-columns: 36px 1fr;
+    gap: 10px;
+  }
+
+  .sales-game-logo {
+    width: 34px;
+    height: 24px;
+  }
+
+  .sales-bar {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 0.68rem;
+  }
+
+  .sales-value {
+    font-size: 0.75rem;
+  }
+
+  /* Graphique 2 : Triforce tactile */
+  .triforce-tooltip {
+    max-width: 100%;
+  }
+
+  .triforce-svg {
+    max-width: 340px;
+  }
+
+  /* Graphique 3 : Infobulle Rubis au-dessus de l'axe 30M */
+  .rupee-tooltip {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+  }
+
+  .rupee-chart-area {
+    padding-top: 8px;
+  }
+
+  .koroks-deco {
+    width: 110px;
+    bottom: -36px;
+  }
+
+  /* Graphique 4 : Carte d'Hyrule tactile */
+  .map-layout {
+    gap: 20px;
+  }
+
+  .medallion-pin img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .location-card {
+    padding: 24px 20px;
+  }
+
+  .location-card-title {
+    font-size: 1.3rem;
+  }
+
+  /* Footer légal & crédits en 1 colonne */
+  .footer-legal {
+    padding: 48px 16px 64px;
+  }
+
+  .legal-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .legal-card,
+  .credits-card {
+    padding: 22px 18px;
+  }
+
+  .credits-table {
+    font-size: 0.8rem;
+  }
+
+  .credits-table thead th,
+  .credits-table tbody td {
+    padding: 10px 10px;
+  }
+}

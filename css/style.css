@@ -267,7 +267,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-4. HERO & BANNIÈRE MOSAÏQUE 40 ANS (ÉCUSSON 100 % VISIBLE SANS ROGNAGE)
+4. HERO & BANNIÈRE MOSAÏQUE 40 ANS (RESPONSIVE)
    -------------------------------------------------------------------------- */
 .hero {
   padding-top: 36px;
@@ -300,7 +300,7 @@ a {
 
 .hero-banner-40 {
   width: 100%;
-  height: clamp(250px, 31vw, 490px);
+  height: clamp(190px, 28vw, 420px);
   border-top: 2px solid var(--gold-primary);
   border-bottom: 2px solid var(--gold-primary);
   background-color: var(--bg-dark);
@@ -311,12 +311,12 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center 42%;
   display: block;
 }
 
 /* --------------------------------------------------------------------------
-5. SECTION PROLOGUE (ENCADRÉ DORÉ + ILLUSTRATION LINK)
+5. SECTION PROLOGUE (ENCADRÉ DORÉ + TYPO TRIFORCE + TEXTE JUSTIFIÉ)
    -------------------------------------------------------------------------- */
 .prologue-section {
   padding: 56px 0 var(--section-gap-desktop);
@@ -360,12 +360,17 @@ a {
 }
 
 .prologue-title {
-  font-family: var(--font-title);
-  font-size: 1.7rem;
-  font-weight: 700;
+  font-family: var(--font-triforce);
+  font-size: 1.85rem;
+  font-weight: normal;
   color: var(--gold-primary);
   letter-spacing: 0.04em;
+  text-transform: none;
   margin-bottom: 16px;
+}
+
+.prologue-num {
+  text-transform: uppercase;
 }
 
 .prologue-text {
@@ -373,7 +378,8 @@ a {
   font-size: 0.98rem;
   line-height: 1.68;
   color: var(--text-cream);
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .prologue-visual {
@@ -396,10 +402,11 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-6. BANDEROLES NARRATIVES DE TRANSITION (BORD À BORD SUR TOUS LES ÉCRANS)
+6. BANDEROLES NARRATIVES DE TRANSITION (RESPONSIVE BORD À BORD)
    -------------------------------------------------------------------------- */
 .story-banner {
   width: 100%;
+  max-height: clamp(220px, 32vw, 460px);
   margin: 0 0 44px;
   border-top: 2px solid var(--gold-primary);
   border-bottom: 2px solid var(--gold-primary);
@@ -409,7 +416,10 @@ a {
 
 .story-banner-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-height: clamp(220px, 32vw, 460px);
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -446,507 +456,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-8. GRAPHIQUE 1 : ÉVOLUTION DES VENTES CUMULÉES
-   -------------------------------------------------------------------------- */
-.sales-chart {
-  max-width: 1060px;
-  margin: 0 auto;
-}
-
-.sales-axis-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-left: 88px;
-  margin-right: 72px;
-  padding-bottom: 18px;
-  position: relative;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-cream);
-}
-
-.sales-axis-top::after {
-  content: '';
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 6px;
-  height: 2px;
-  background-color: var(--gold-primary);
-}
-
-.sales-axis-tick {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.sales-axis-tick::after {
-  content: '';
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--gold-primary);
-  z-index: 2;
-}
-
-.sales-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 12px;
-}
-
-.sales-row {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  align-items: center;
-  gap: 16px;
-}
-
-.sales-game-logo {
-  width: 68px;
-  height: 36px;
-  object-fit: contain;
-  justify-self: center;
-}
-
-.sales-bar-track {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-
-.sales-bar {
-  height: 34px;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  padding: 0 14px;
-  font-family: var(--font-title);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--text-light);
-  text-transform: uppercase;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
-  white-space: nowrap;
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.sales-row:hover .sales-bar {
-  transform: translateX(4px);
-  filter: brightness(1.1);
-}
-
-.sales-bar--botw  { background-color: var(--bar-botw); }
-.sales-bar--totk  { background-color: var(--bar-totk); }
-.sales-bar--tp    { background-color: var(--bar-tp); }
-.sales-bar--oot   { background-color: var(--bar-oot); }
-.sales-bar--loz1  { background-color: var(--bar-loz1); }
-.sales-bar--la    { background-color: var(--bar-la); }
-.sales-bar--ph    { background-color: var(--bar-ph); }
-.sales-bar--alttp { background-color: var(--bar-alttp); }
-.sales-bar--ww    { background-color: var(--bar-ww); }
-.sales-bar--loz2  { background-color: var(--bar-loz2); }
-.sales-bar--albw  { background-color: var(--bar-albw); }
-
-.sales-value {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-cream);
-  white-space: nowrap;
-}
-
-.sales-timeline-bottom {
-  margin-top: 32px;
-  text-align: center;
-}
-
-.sales-timeline-label {
-  font-family: var(--font-title);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--text-cream);
-  margin-bottom: 10px;
-}
-
-.sales-timeline-line {
-  position: relative;
-  max-width: 760px;
-  height: 2px;
-  margin: 0 auto 10px;
-  background-color: var(--gold-primary);
-}
-
-.sales-timeline-line::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--gold-primary);
-}
-
-.sales-timeline-year {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--text-cream);
-}
-
-/* --------------------------------------------------------------------------
-9. GRAPHIQUE 2 : DURÉE DE VIE (PYRAMIDE TRIFORCE INTERACTIVE)
-   -------------------------------------------------------------------------- */
-.triforce-layout {
-  position: relative;
-  max-width: 1120px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 240px 260px 1fr;
-  align-items: center;
-  gap: 24px;
-}
-
-.triforce-character img {
-  width: 220px;
-  height: auto;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
-}
-
-.triforce-tooltip {
-  align-self: start;
-  margin-top: 24px;
-  background-color: var(--bg-dark);
-  border: 1.5px solid var(--gold-primary);
-  border-radius: 8px;
-  padding: 14px;
-  text-align: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-}
-
-.triforce-tooltip-cover {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
-  border-radius: 4px;
-  margin-bottom: 10px;
-  border: 1px solid var(--gold-soft);
-}
-
-.triforce-tooltip-title {
-  font-family: var(--font-title);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--gold-primary);
-  margin-bottom: 4px;
-}
-
-.triforce-tooltip-hours {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-cream);
-}
-
-.triforce-tooltip-hours strong {
-  color: var(--text-light);
-}
-
-.triforce-pyramid-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.triforce-svg {
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  overflow: visible;
-}
-
-.triforce-tier {
-  fill: var(--triforce-gold);
-  stroke: var(--bg-forest);
-  stroke-width: 3px;
-  cursor: pointer;
-  transition: fill 0.2s ease, transform 0.2s ease;
-}
-
-.triforce-tier:hover,
-.triforce-tier.active {
-  fill: var(--triforce-active);
-}
-
-/* --------------------------------------------------------------------------
-10. GRAPHIQUE 3 : LES THÈMES LES PLUS ÉCOUTÉS (COURBE AUX RUBIS)
-   -------------------------------------------------------------------------- */
-.ost-wrapper {
-  position: relative;
-  max-width: 1120px;
-  margin: 0 auto;
-}
-
-.rupee-tooltip {
-  position: absolute;
-  top: 0;
-  right: 24px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 340px;
-  background-color: var(--bg-dark);
-  border: 1.5px solid var(--gold-primary);
-  border-radius: 8px;
-  padding: 16px 22px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-}
-
-.rupee-tooltip-icon {
-  width: 30px;
-  height: 44px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.rupee-tooltip-title {
-  font-family: var(--font-title);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--gold-primary);
-  margin-bottom: 2px;
-}
-
-.rupee-tooltip-game {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-cream);
-  margin-bottom: 4px;
-}
-
-.rupee-tooltip-views {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-light);
-}
-
-.rupee-chart-area {
-  position: relative;
-  width: 100%;
-  padding-top: 48px;
-}
-
-.rupee-chart-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.rupee-axis-line {
-  stroke: var(--gold-primary);
-  stroke-width: 1.5px;
-}
-
-.rupee-grid-line {
-  stroke: rgba(230, 194, 128, 0.16);
-  stroke-width: 1px;
-}
-
-.rupee-curve-line {
-  fill: none;
-  stroke: var(--gold-primary);
-  stroke-width: 2.2px;
-}
-
-.rupee-axis-text {
-  fill: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 13px;
-}
-
-.rupee-node {
-  cursor: pointer;
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.rupee-node:hover,
-.rupee-node.active {
-  transform: scale(1.18);
-  filter: drop-shadow(0 0 12px var(--gold-primary));
-}
-
-.koroks-deco {
-  position: absolute;
-  right: 0;
-  bottom: -48px;
-  width: 185px;
-  height: auto;
-  pointer-events: none;
-}
-
-/* --------------------------------------------------------------------------
-11. GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE
-   -------------------------------------------------------------------------- */
-.map-layout {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 36px;
-  align-items: center;
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-.hyrule-map-wrapper {
-  position: relative;
-  width: 100%;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
-  border: 1.5px solid var(--gold-soft);
-}
-
-.hyrule-map-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.medallion-pin {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.medallion-pin img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
-}
-
-.medallion-pin:hover,
-.medallion-pin.active {
-  transform: translate(-50%, -50%) scale(1.16);
-  filter: drop-shadow(0 0 14px var(--gold-primary));
-  z-index: 5;
-}
-
-.medallion-badge {
-  position: absolute;
-  right: -6px;
-  bottom: -2px;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
-  border-radius: 50%;
-  background-color: var(--bg-dark);
-  border: 1.5px solid var(--text-cream);
-  color: var(--text-light);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.location-card {
-  background-color: var(--bg-dark);
-  border: 1.5px solid var(--gold-primary);
-  border-radius: var(--radius-card);
-  padding: 32px 34px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-}
-
-.location-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.location-card-kicker {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.location-card-title {
-  font-family: var(--font-title);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--gold-primary);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.location-card-icon {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.location-stats {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.location-stats li {
-  font-family: var(--font-body);
-  font-size: 0.98rem;
-  color: var(--text-cream);
-}
-
-.location-stats li strong {
-  color: var(--text-light);
-  font-weight: 600;
-}
-
-.location-progress-track {
-  width: 100%;
-  height: 6px;
-  border-radius: 99px;
-  background-color: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.location-progress-fill {
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #5B21B6 0%, var(--medallion-purple) 100%);
-  transition: width 0.35s ease;
-}
-
-/* --------------------------------------------------------------------------
-12. FOOTER : MENTIONS LÉGALES & DROITS D'AUTEUR (CONSERVE --bg-dark : #06170B)
+8. FOOTER : MENTIONS LÉGALES & DROITS D'AUTEUR (CONSERVE --bg-dark : #06170B)
    -------------------------------------------------------------------------- */
 .footer-legal {
   background-color: var(--bg-dark);
@@ -986,54 +496,52 @@ a {
   line-height: 1.6;
 }
 
-.legal-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+.legal-stack-card {
   max-width: var(--legal-max);
   margin: 0 auto 24px;
-}
-
-.legal-card {
-  background-color: rgba(10, 41, 20, 0.35);
+  background-color: var(--bg-forest, #0E3D29);
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius-card);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  backdrop-filter: blur(2px);
+  padding: 32px 36px;
+}
+
+.legal-block {
+  margin-bottom: 24px;
+}
+
+.legal-block:last-child {
+  margin-bottom: 0;
 }
 
 .legal-card-title {
   font-family: var(--font-title);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--gold-primary);
   text-transform: uppercase;
   line-height: 1.45;
-  margin-bottom: 12px;
-}
-
-.legal-card p {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-cream);
   margin-bottom: 8px;
 }
 
-.legal-card p:last-child {
+.legal-block p {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-cream);
+  margin-bottom: 6px;
+}
+
+.legal-block p:last-child {
   margin-bottom: 0;
 }
 
-.legal-card strong {
+.legal-block strong {
   color: var(--text-light);
   font-weight: 600;
 }
 
-.legal-card a {
+.legal-block a {
   color: var(--gold-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1042,11 +550,10 @@ a {
 .credits-card {
   max-width: var(--legal-max);
   margin: 0 auto;
-  background-color: rgba(10, 41, 20, 0.35);
+  background-color: var(--bg-forest, #0E3D29);
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius-card);
-  padding: 32px;
-  backdrop-filter: blur(2px);
+  padding: 32px 36px;
 }
 
 .credits-card-title {
@@ -1105,7 +612,7 @@ a {
 }
 
 /* ==========================================================================
-13. ADAPTATION RESPONSIVE TABLETTE & MOBILE (390 px)
+9. ADAPTATION RESPONSIVE TABLETTE & MOBILE (390 px)
    ========================================================================== */
 @media (max-width: 1180px) {
   .navbar-inner {
@@ -1177,39 +684,12 @@ a {
     display: flex;
   }
 
-  .prologue-grid,
-  .map-layout {
+  .prologue-grid {
     grid-template-columns: 1fr;
   }
 
   .prologue-visual {
     max-height: 280px;
-  }
-
-  .triforce-layout {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .triforce-tooltip {
-    order: 1;
-    width: 100%;
-    max-width: 440px;
-    margin-top: 0;
-  }
-
-  .triforce-pyramid-wrapper {
-    order: 2;
-    width: 100%;
-  }
-
-  .triforce-character {
-    order: 3;
-    align-self: flex-start;
-  }
-
-  .triforce-character img {
-    width: 120px;
   }
 }
 
@@ -1218,7 +698,6 @@ a {
     padding: 0 16px;
   }
 
-  /* Hero & Bannière 40 ans adaptée mobile */
   .hero {
     padding-top: 26px;
   }
@@ -1236,10 +715,14 @@ a {
   }
 
   .hero-banner-40 {
-    height: 225px;
+    height: 185px;
   }
 
-  /* Prologue empilé */
+  .story-banner,
+  .story-banner-img {
+    max-height: 210px;
+  }
+
   .prologue-section {
     padding: 40px 0 var(--section-gap-mobile);
   }
@@ -1253,7 +736,7 @@ a {
   }
 
   .prologue-title {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
   }
 
   .prologue-text {
@@ -1265,12 +748,10 @@ a {
     max-height: 225px;
   }
 
-  /* Banderoles narratives mobiles bord à bord */
   .story-banner {
     margin-bottom: 36px;
   }
 
-  /* Sections graphiques */
   .dataviz-section {
     padding-bottom: var(--section-gap-mobile);
   }
@@ -1288,89 +769,11 @@ a {
     font-size: 0.88rem;
   }
 
-  /* Graphique 1 : Histogramme tactile mobile */
-  .sales-axis-top {
-    margin-left: 44px;
-    margin-right: 42px;
-    font-size: 0.72rem;
-  }
-
-  .sales-row {
-    grid-template-columns: 36px 1fr;
-    gap: 10px;
-  }
-
-  .sales-game-logo {
-    width: 34px;
-    height: 24px;
-  }
-
-  .sales-bar {
-    height: 24px;
-    padding: 0 8px;
-    font-size: 0.68rem;
-  }
-
-  .sales-value {
-    font-size: 0.75rem;
-  }
-
-  /* Graphique 2 : Triforce tactile */
-  .triforce-tooltip {
-    max-width: 100%;
-  }
-
-  .triforce-svg {
-    max-width: 340px;
-  }
-
-  /* Graphique 3 : Infobulle Rubis au-dessus de l'axe 30M */
-  .rupee-tooltip {
-    position: static;
-    width: 100%;
-    min-width: 0;
-    margin-bottom: 20px;
-    padding: 14px 16px;
-  }
-
-  .rupee-chart-area {
-    padding-top: 8px;
-  }
-
-  .koroks-deco {
-    width: 110px;
-    bottom: -36px;
-  }
-
-  /* Graphique 4 : Carte d'Hyrule tactile */
-  .map-layout {
-    gap: 20px;
-  }
-
-  .medallion-pin img {
-    width: 40px;
-    height: 40px;
-  }
-
-  .location-card {
-    padding: 24px 20px;
-  }
-
-  .location-card-title {
-    font-size: 1.3rem;
-  }
-
-  /* Footer légal & crédits en 1 colonne */
   .footer-legal {
     padding: 48px 16px 64px;
   }
 
-  .legal-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .legal-card,
+  .legal-stack-card,
   .credits-card {
     padding: 22px 18px;
   }

@@ -406,11 +406,10 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-6. BANDEROLES NARRATIVES DE TRANSITION (RESPONSIVE BORD À BORD)
+6. BANDEROLES NARRATIVES DE TRANSITION (DESKTOP & MOBILE DÉDIÉS VIA <picture>)
    -------------------------------------------------------------------------- */
 .story-banner {
   width: 100%;
-  max-height: clamp(220px, 32vw, 460px);
   margin: 0 0 44px;
   border-top: 2px solid var(--gold-primary);
   border-bottom: 2px solid var(--gold-primary);
@@ -418,12 +417,10 @@ a {
   overflow: hidden;
 }
 
+.story-banner picture,
 .story-banner-img {
   width: 100%;
-  height: 100%;
-  max-height: clamp(220px, 32vw, 460px);
-  object-fit: cover;
-  object-position: center;
+  height: auto;
   display: block;
 }
 
@@ -726,17 +723,7 @@ a {
   }
 
   .story-banner {
-    height: 135px;
-    max-height: none;
     margin-bottom: 36px;
-  }
-
-  .story-banner-img {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    object-position: 25% center;
   }
 
   .prologue-section {

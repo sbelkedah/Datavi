@@ -98,7 +98,6 @@ if (chartContainer) {
 
   let svgSales, xSales, ySales, updateAxis, updateBars, updateLabels, updateTickerYear;
 
-  // Garde le titre dans la barre s'il rentre, sinon le place proprement après la barre
   function getLabelPositions(val, isMobile, titleWidth) {
     const barEnd = Math.max(4, xSales(val));
     const padInside = isMobile ? 8 : 12;

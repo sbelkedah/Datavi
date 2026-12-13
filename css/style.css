@@ -288,6 +288,10 @@ a {
   color: var(--gold-primary);
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
   margin-bottom: 10px;
+  text-transform: lowercase;
+}
+
+.hero-cap {
   text-transform: uppercase;
 }
 
@@ -710,6 +714,7 @@ a {
 
   .hero-title {
     font-size: 2.1rem;
+    text-transform: lowercase;
   }
 
   .hero-subtitle {
@@ -720,9 +725,18 @@ a {
     height: 185px;
   }
 
-  .story-banner,
+  .story-banner {
+    height: 165px;
+    max-height: none;
+    margin-bottom: 36px;
+  }
+
   .story-banner-img {
-    max-height: 210px;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 72% center;
   }
 
   .prologue-section {
@@ -748,10 +762,6 @@ a {
   .prologue-visual {
     height: 225px;
     max-height: 225px;
-  }
-
-  .story-banner {
-    margin-bottom: 36px;
   }
 
   .dataviz-section {

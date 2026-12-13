@@ -10,7 +10,6 @@
   margin-bottom: 14px;
 }
 
-/* Largeur bornée par la hauteur d'écran (ratio 1000/740 = 1.35) pour voir toute la carte sans scroller */
 .carte-box {
   position: relative;
   width: 100%;

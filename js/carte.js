@@ -18,7 +18,7 @@ const hyruleLocations = [
   },
   {
     id: "chateau",
-    nom: "Château d'hyrule & place du marché",
+    nom: "Château d'hyrule",
     peuple: "Hyliens",
     skulltulas: 4,
     quartsCoeur: 5,
@@ -31,7 +31,7 @@ const hyruleLocations = [
   },
   {
     id: "gerudo",
-    nom: "Vallée & forteresse gerudo",
+    nom: "Forteresse gerudo",
     peuple: "Gerudos",
     skulltulas: 6,
     quartsCoeur: 4,
@@ -57,7 +57,7 @@ const hyruleLocations = [
   },
   {
     id: "zora",
-    nom: "Domaine zora & fontaine",
+    nom: "Domaine zora",
     peuple: "Zoras",
     skulltulas: 4,
     quartsCoeur: 3,
@@ -70,7 +70,7 @@ const hyruleLocations = [
   },
   {
     id: "peril",
-    nom: "Mont du péril & village goron",
+    nom: "Village goron",
     peuple: "Gorons",
     skulltulas: 4,
     quartsCoeur: 2,
@@ -96,7 +96,7 @@ const hyruleLocations = [
   },
   {
     id: "kokiri",
-    nom: "Forêt kokiri & bois perdus",
+    nom: "Forêt kokiri",
     peuple: "Kokiris & Mojos",
     skulltulas: 3,
     quartsCoeur: 1,
@@ -179,12 +179,10 @@ function initCarteChart() {
     .attr("class", "carte-badge-text")
     .text(d => d.total);
 
-  // Zone tactile élargie pour mobile
   markers.append("circle")
     .attr("r", 46)
     .attr("fill", "transparent");
 
-  // Mini-fenêtre dans le coin bas-gauche de la carte (et sous la carte sur mobile)
   const panel = container.append("div")
     .attr("class", "carte-panel");
 
@@ -251,7 +249,6 @@ function initCarteChart() {
       selectLocation(d);
     });
 
-  // Ajuste automatiquement la taille des médaillons si on bascule entre desktop et mobile
   window.addEventListener("resize", () => {
     const mobileNow = window.innerWidth <= 768;
     if (mobileNow !== isMobile) {

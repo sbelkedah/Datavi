@@ -151,7 +151,6 @@ if (chartContainer) {
       .rangeRound([0, barSize * (topN + 1)])
       .padding(0.28);
 
-    // 1. Axe supérieur doré + pastilles circulaires (Police Cinzel)
     const axisGroup = gMain.append("g").attr("class", "sales-axis");
 
     updateAxis = ([, data], transition) => {
@@ -187,7 +186,6 @@ if (chartContainer) {
       });
     };
 
-    // 2. Grande année en arrière-plan (filigrane semi-transparent en bas à droite)
     const bigYearText = gMain
       .append("text")
       .attr("class", "sales-big-year")
@@ -200,7 +198,6 @@ if (chartContainer) {
       bigYearText.text(year);
     };
 
-    // 3. Barres colorées pleines
     const barsGroup = gMain.append("g");
 
     updateBars = ([, data], transition) => {
@@ -251,7 +248,6 @@ if (chartContainer) {
         );
     };
 
-    // 4. Titres des jeux (Police Wild) + compteurs (Police Cinzel) sans dépassement
     const labelsGroup = gMain.append("g");
 
     updateLabels = ([, data], transition) => {

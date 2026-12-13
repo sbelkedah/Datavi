@@ -20,7 +20,6 @@ const jeuxTriforce = [
   { titre: "Tears of the Kingdom", duree: "59", img: "The_Legend_of_Zelda_Tears_of_the_Kingdom.svg" }
 ];
 
-// Ratio équilatéral exact (1 / sqrt(3) ≈ 0.57735)
 const RATIO = 0.57735;
 
 function createTrapezePath(sx, sy, y1, y2, extraPad = 0) {
@@ -38,10 +37,10 @@ function initTriforceChart() {
   const isMobileInit = window.innerWidth <= 768;
   const centerX = 550;
   const topY = 84;
-  const topStep = 32;                   // 6 paliers × 32 = 192 px
-  const midY = topY + 6 * topStep;      // 276
-  const botStep = 192 / 7;              // 7 paliers × 27.43 = 192 px (bas à y = 468)
-  const halfBase = 6 * topStep * RATIO; // ≈ 110.85 px
+  const topStep = 32;                   
+  const midY = topY + 6 * topStep;      
+  const botStep = 192 / 7;              
+  const halfBase = 6 * topStep * RATIO; 
 
   const data = jeuxTriforce.map((jeu, i) => {
     const isTop = i < 6;
@@ -50,7 +49,6 @@ function initTriforceChart() {
     if (isTop) {
       const y1 = topY + i * topStep;
       const y2 = y1 + topStep;
-      // Élargit la zone cliquable des pointes du haut pour un toucher facile sur mobile
       const touchPad = i === 0 ? 48 : i === 1 ? 34 : i === 2 ? 22 : 12;
       return {
         ...jeu,
@@ -88,7 +86,6 @@ function initTriforceChart() {
     .attr("role", "img")
     .attr("aria-label", "Pyramide Triforce de la durée de vie des jeux Zelda");
 
-  // 1. Grande image triforce.png alignée
   svg.append("image")
     .attr("class", "triforce-bg-img")
     .attr("href", "images/triforce.png")
@@ -98,7 +95,6 @@ function initTriforceChart() {
     .attr("height", 580)
     .attr("preserveAspectRatio", "xMidYMid meet");
 
-  // 2. Groupe des paliers avec séparateurs fins blancs
   const tiersGroup = svg.append("g").attr("class", "triforce-tiers");
 
   const tierGroups = tiersGroup.selectAll("g.triforce-tier")
@@ -115,7 +111,6 @@ function initTriforceChart() {
     .attr("stroke", "#FFFFFF")
     .attr("stroke-width", 1.2);
 
-  // 3. Contours extérieurs nets des 3 triangles de la Triforce
   const botY = midY + 7 * botStep;
   const fullHalfBase = halfBase * 2;
   const trianglesOutlines = [
@@ -130,13 +125,11 @@ function initTriforceChart() {
     .attr("class", "triforce-outline")
     .attr("d", d => d);
 
-  // 4. Zones de survol / toucher élargies et transparentes
   tierGroups.append("path")
     .attr("class", "triforce-hit")
     .attr("d", d => d.hitPath)
     .attr("fill", "transparent");
 
-  // 5. Ligne et point de liaison vers l'infobulle (desktop uniquement)
   const connectorLine = svg.append("line")
     .attr("x1", 265)
     .attr("y1", 160)
@@ -156,7 +149,6 @@ function initTriforceChart() {
     .style("pointer-events", "none")
     .style("opacity", 0);
 
-  // 6. Infobulle HTML pilotée par D3
   const tooltip = container.append("div")
     .attr("class", "triforce-tooltip is-hidden");
 
@@ -227,7 +219,6 @@ function initTriforceChart() {
 
   svg.on("mouseleave", resetTier);
 
-  // Met à jour le cadrage automatiquement si on redimensionne la fenêtre
   window.addEventListener("resize", () => {
     const mobile = window.innerWidth <= 768;
     svg.attr("viewBox", mobile ? "240 -25 620 535" : "0 0 1100 535");

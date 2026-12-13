@@ -51,7 +51,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Infobulle desktop calée à gauche */
 .triforce-tooltip {
   position: absolute;
   left: 0;
@@ -74,7 +73,6 @@
   transform: translateY(6px);
 }
 
-/* Écrin clair doux pour garantir une lisibilité parfaite de tous les logos */
 .triforce-logo-frame {
   width: 100%;
   height: 104px;
@@ -110,7 +108,6 @@
   font-size: 1.08rem;
 }
 
-/* Adaptation mobile : Triforce beaucoup plus grande et facile à toucher */
 @media (max-width: 768px) {
   .triforce-box {
     margin-top: 4px;

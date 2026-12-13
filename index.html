@@ -7,18 +7,17 @@
   <link rel="apple-touch-icon" href="logo/icon.webp">
   <title>The Legend of Data — Datavi</title>
 
-  <!-- Librairie D3.js v7 (Graphique 1 & Graphique 2 Triforce) -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
 
-  <!-- Feuilles de style -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/ventes.css">
   <link rel="stylesheet" href="css/triforce.css">
+  <link rel="stylesheet" href="css/ost.css">
 </head>
 <body>
 
   <!-- ========================================================================
-       1. BARRE DE NAVIGATION
+1. BARRE DE NAVIGATION
        ======================================================================== -->
   <header class="navbar">
     <div class="navbar-inner">
@@ -72,7 +71,7 @@
   <main>
 
     <!-- ======================================================================
-         2. HERO & BANNIÈRE MOSAÏQUE 40 ANS
+2. HERO & BANNIÈRE MOSAÏQUE 40 ANS
          ====================================================================== -->
     <section class="hero">
       <div class="hero-header">
@@ -88,7 +87,7 @@
     </section>
 
     <!-- ======================================================================
-         3. SECTION PROLOGUE
+3. SECTION PROLOGUE
          ====================================================================== -->
     <section class="prologue-section">
       <div class="container">
@@ -109,7 +108,7 @@
     </section>
 
     <!-- ======================================================================
-         4. BANDEROLE 1 + SECTION GRAPHIQUE 1 (VENTES CUMULÉES)
+4. BANDEROLE 1 + SECTION GRAPHIQUE 1 (VENTES CUMULÉES)
          ====================================================================== -->
     <div class="story-banner">
       <picture>
@@ -140,7 +139,7 @@
     </section>
 
     <!-- ======================================================================
-         5. BANDEROLE 2 + SECTION GRAPHIQUE 2 (DURÉE DE VIE / TRIFORCE D3.JS)
+5. BANDEROLE 2 + SECTION GRAPHIQUE 2 (DURÉE DE VIE / TRIFORCE D3.JS)
          ====================================================================== -->
     <div class="story-banner">
       <picture>
@@ -165,7 +164,7 @@
     </section>
 
     <!-- ======================================================================
-         6. BANDEROLE 3 + SECTION GRAPHIQUE 3 (BANDE-SON / RUBIS)
+6. BANDEROLE 3 + SECTION GRAPHIQUE 3 (BANDE-SON / RUBIS)
          ====================================================================== -->
     <div class="story-banner">
       <picture>
@@ -179,19 +178,18 @@
         <div class="section-header">
           <h2 class="section-title">Les thèmes les plus écoutés</h2>
           <p class="section-subtitle">
-            Survolez ou touchez un Rubis pour explorer les morceaux cultes de la saga.
+            Survolez ou touchez un Rubis pour explorer les morceaux cultes de la saga. (valeur approximative)
           </p>
         </div>
 
-        <!-- ================================================================
-             [TROU N°3] INTÉGRER ICI LE GRAPHIQUE 3 : COURBE AUX RUBIS
-             ================================================================ -->
-
+        <div class="ost-box">
+          <div id="ost-chart"></div>
+        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         7. BANDEROLE 4 + SECTION GRAPHIQUE 4 (CARTOGRAPHIE D'HYRULE)
+7. BANDEROLE 4 + SECTION GRAPHIQUE 4 (CARTOGRAPHIE D'HYRULE)
          ====================================================================== -->
     <div class="story-banner">
       <picture>
@@ -208,18 +206,13 @@
             Survolez ou touchez un Médaillon des Sages (Ocarina of Time) : sa taille reflète la densité de secrets et d'activités du lieu.
           </p>
         </div>
-
-        <!-- ================================================================
-             [TROU N°4] INTÉGRER ICI LE GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE
-             ================================================================ -->
-
       </div>
     </section>
 
   </main>
 
   <!-- ========================================================================
-       8. FOOTER : MENTIONS LÉGALES & DROITS D'AUTEUR
+8. FOOTER : MENTIONS LÉGALES & DROITS D'AUTEUR
        ======================================================================== -->
   <footer id="mentions-legales" class="footer-legal">
     <div class="footer-header">
@@ -316,7 +309,7 @@
     </div>
   </footer>
 
-  <!-- Script léger pour le menu mobile -->
+  <!-- Script pour le menu mobile -->
   <script>
     const burgerBtn = document.querySelector('.navbar-burger');
     const navLinks = document.querySelector('.navbar-links');
@@ -339,6 +332,7 @@
   <!-- Scripts des visualisations D3.js -->
   <script type="module" src="js/ventes.js"></script>
   <script type="module" src="js/triforce.js"></script>
+  <script type="module" src="js/ost.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,202 @@
+/* ==========================================================================
+   GRAPHIQUE 3 : LES THÈMES LES PLUS ÉCOUTÉS (COURBE AUX RUBIS)
+   ========================================================================== */
+
+.ost-box {
+  position: relative;
+  background: linear-gradient(145deg, rgba(6, 23, 11, 0.72), rgba(14, 61, 41, 0.55));
+  border: 1.5px solid rgba(230, 194, 128, 0.45);
+  border-radius: 14px;
+  padding: 20px 18px 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+#ost-chart {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ost-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  touch-action: manipulation;
+}
+
+.ost-axis-line {
+  fill: none;
+  stroke: var(--gold-primary, #E6C280);
+  stroke-width: 2;
+}
+
+.ost-grid-line {
+  stroke: rgba(230, 194, 128, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.ost-axis-label {
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--text-cream, #F4F1E6);
+}
+
+.ost-curve {
+  fill: none;
+  stroke: var(--gold-primary, #E6C280);
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 6px rgba(230, 194, 128, 0.35));
+}
+
+.ost-connector {
+  fill: none;
+  stroke: var(--gold-primary, #E6C280);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 4;
+  pointer-events: none;
+}
+
+.ost-rubis-group {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ost-rubis {
+  transition: transform 0.2s ease, filter 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ost-rubis-group:hover .ost-rubis,
+.ost-rubis-group.is-active .ost-rubis {
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
+}
+
+.ost-tooltip {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  width: 445px;
+  min-height: 112px;
+  background: linear-gradient(145deg, rgba(6, 23, 11, 0.97), rgba(14, 61, 41, 0.95));
+  border: 1.5px solid var(--gold-primary, #E6C280);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.ost-tooltip.is-hidden {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.ost-tooltip-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.ost-tooltip-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ost-tooltip-title {
+  font-family: 'Triforce', var(--font-title, Georgia, serif);
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  color: var(--gold-primary, #E6C280);
+  margin: 0 0 5px 0;
+  line-height: 1.2;
+}
+
+.ost-tooltip-game {
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 0.85rem;
+  color: var(--text-cream, #F4F1E6);
+  margin: 0 0 8px 0;
+  white-space: nowrap;
+}
+
+.ost-tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ost-tooltip-views {
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--triforce-gold, #FFD700);
+  margin: 0;
+}
+
+.ost-yt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  background: rgba(230, 194, 128, 0.14);
+  border: 1px solid var(--gold-primary, #E6C280);
+  border-radius: 6px;
+  color: var(--gold-primary, #E6C280);
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.ost-yt-btn:hover {
+  background: var(--gold-primary, #E6C280);
+  color: #06170B;
+  transform: translateY(-1px);
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+  .ost-box {
+    padding: 14px 10px;
+  }
+
+  .ost-tooltip {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+    transform: none;
+  }
+
+  .ost-tooltip.is-hidden {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .ost-tooltip-game {
+    white-space: normal;
+  }
+
+  .ost-tooltip-footer {
+    flex-wrap: wrap;
+  }
+}

@@ -4,7 +4,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Polices Cinzel locales (dossier ../fonts/) */
 @font-face {
   font-family: 'Cinzel';
   src: url('../fonts/Cinzel-Regular.otf') format('opentype');
@@ -53,7 +52,6 @@
   font-display: swap;
 }
 
-/* Polices décoratives Zelda locales (dossier ../fonts/) */
 @font-face {
   font-family: 'The Wild Breath of Zelda';
   src: url('../fonts/The Wild Breath of Zelda.otf') format('opentype');

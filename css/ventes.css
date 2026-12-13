@@ -16,7 +16,6 @@
   text-align: left;
 }
 
-/* Zone SVG D3.js */
 #sales-chart {
   width: 100%;
   overflow: visible;
@@ -30,7 +29,6 @@
   overflow: visible;
 }
 
-/* Menu de contrôle aligné à gauche sous l'axe 0 M */
 .sales-controls {
   display: inline-flex;
   justify-content: center;
@@ -92,13 +90,11 @@
   letter-spacing: 0.05em;
 }
 
-/* Barres pleines */
 .race-rect {
   fill-opacity: 1;
   stroke: none;
 }
 
-/* Titres des jeux (Police The Wild Breath of Zelda) */
 .sales-bar-title {
   font-family: 'The Wild Breath of Zelda', 'Cinzel', serif;
   font-weight: normal;
@@ -110,7 +106,6 @@
   pointer-events: none;
 }
 
-/* Valeurs chiffrées (Police Cinzel) */
 .sales-value-label {
   font-family: 'Cinzel', Georgia, serif;
   font-weight: 700;
@@ -119,7 +114,6 @@
   pointer-events: none;
 }
 
-/* Grande année en filigrane en bas à droite (Police Triforce) */
 .sales-big-year {
   font-family: 'Triforce', 'Cinzel', serif;
   font-weight: normal;
@@ -131,7 +125,6 @@
   pointer-events: none;
 }
 
-/* Adaptation Mobile */
 @media (max-width: 768px) {
   #ventes {
     scroll-margin-top: 70px;

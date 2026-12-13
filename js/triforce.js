@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GRAPHIQUE 2 : PYRAMIDE TRIFORCE (CENTRÉE & ALIGNÉE REPÈRES — D3.JS v7)
+   GRAPHIQUE 2 : PYRAMIDE TRIFORCE (RESPONSIVE MOBILE TACTILE — D3.JS v7)
    ========================================================================== */
 
 const baseLogo = "https://commons.wikimedia.org/wiki/Special:FilePath/";
@@ -23,9 +23,9 @@ const jeuxTriforce = [
 // Ratio équilatéral exact (1 / sqrt(3) ≈ 0.57735)
 const RATIO = 0.57735;
 
-function createTrapezePath(sx, sy, y1, y2) {
-  const w1 = (y1 - sy) * RATIO;
-  const w2 = (y2 - sy) * RATIO;
+function createTrapezePath(sx, sy, y1, y2, extraPad = 0) {
+  const w1 = (y1 - sy) * RATIO + extraPad;
+  const w2 = (y2 - sy) * RATIO + extraPad;
   return `M ${sx - w1} ${y1} L ${sx + w1} ${y1} L ${sx + w2} ${y2} L ${sx - w2} ${y2} Z`;
 }
 
@@ -35,6 +35,7 @@ function initTriforceChart() {
 
   container.html("");
 
+  const isMobileInit = window.innerWidth <= 768;
   const centerX = 550;
   const topY = 84;
   const topStep = 32;                   // 6 paliers × 32 = 192 px
@@ -49,6 +50,8 @@ function initTriforceChart() {
     if (isTop) {
       const y1 = topY + i * topStep;
       const y2 = y1 + topStep;
+      // Élargit la zone cliquable des pointes du haut pour un toucher facile sur mobile
+      const touchPad = i === 0 ? 48 : i === 1 ? 34 : i === 2 ? 22 : 12;
       return {
         ...jeu,
         index: i,
@@ -56,7 +59,7 @@ function initTriforceChart() {
         cx: centerX,
         cy: y1 + topStep / 2,
         pieces: [createTrapezePath(centerX, topY, y1, y2)],
-        hitPath: createTrapezePath(centerX, topY, y1, y2)
+        hitPath: createTrapezePath(centerX, topY, y1, y2, touchPad)
       };
     } else {
       const y1 = midY + (i - 6) * botStep;
@@ -73,18 +76,19 @@ function initTriforceChart() {
           createTrapezePath(leftCenterX, midY, y1, y2),
           createTrapezePath(rightCenterX, midY, y1, y2)
         ],
-        hitPath: createTrapezePath(centerX, topY, y1, y2)
+        hitPath: createTrapezePath(centerX, topY, y1, y2, 10)
       };
     }
   });
 
+  // Sur mobile, recadre le viewBox autour de la Triforce pour qu'elle prenne toute la largeur
   const svg = container.append("svg")
     .attr("class", "triforce-svg")
-    .attr("viewBox", "0 0 1100 535")
+    .attr("viewBox", isMobileInit ? "240 -25 620 535" : "0 0 1100 535")
     .attr("role", "img")
     .attr("aria-label", "Pyramide Triforce de la durée de vie des jeux Zelda");
 
-  // 1. Grande image triforce.png remontée jusqu'au repère rouge (y = -48)
+  // 1. Grande image triforce.png alignée
   svg.append("image")
     .attr("class", "triforce-bg-img")
     .attr("href", "images/triforce.png")
@@ -126,13 +130,13 @@ function initTriforceChart() {
     .attr("class", "triforce-outline")
     .attr("d", d => d);
 
-  // 4. Zones de survol / toucher transparentes par-dessus
+  // 4. Zones de survol / toucher élargies et transparentes
   tierGroups.append("path")
     .attr("class", "triforce-hit")
     .attr("d", d => d.hitPath)
     .attr("fill", "transparent");
 
-  // 5. Ligne et point de liaison vers l'infobulle à gauche
+  // 5. Ligne et point de liaison vers l'infobulle (desktop uniquement)
   const connectorLine = svg.append("line")
     .attr("x1", 265)
     .attr("y1", 160)
@@ -212,15 +216,24 @@ function initTriforceChart() {
 
   tierGroups.select("path.triforce-hit")
     .on("mouseenter", function (event, d) {
-      selectTier(d);
+      if (window.innerWidth > 768) selectTier(d);
     })
+    .on("touchstart", function (event, d) {
+      selectTier(d);
+    }, { passive: true })
     .on("click", function (event, d) {
       selectTier(d);
     });
 
   svg.on("mouseleave", resetTier);
 
-  if (window.innerWidth <= 768) {
+  // Met à jour le cadrage automatiquement si on redimensionne la fenêtre
+  window.addEventListener("resize", () => {
+    const mobile = window.innerWidth <= 768;
+    svg.attr("viewBox", mobile ? "240 -25 620 535" : "0 0 1100 535");
+  });
+
+  if (isMobileInit) {
     selectTier(data[7]);
   }
 }

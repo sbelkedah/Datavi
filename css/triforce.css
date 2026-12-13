@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GRAPHIQUE 2 : PYRAMIDE TRIFORCE (CENTRÉE & REMONTÉE)
+   GRAPHIQUE 2 : PYRAMIDE TRIFORCE (CENTRÉE & AGRANDIE SUR MOBILE)
    ========================================================================== */
 
 #duree .section-header {
@@ -27,6 +27,7 @@
   height: auto;
   display: block;
   overflow: visible;
+  touch-action: manipulation;
 }
 
 .triforce-bg-img {
@@ -47,6 +48,7 @@
 
 .triforce-hit {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Infobulle desktop calée à gauche */
@@ -108,16 +110,16 @@
   font-size: 1.08rem;
 }
 
-/* Adaptation mobile */
+/* Adaptation mobile : Triforce beaucoup plus grande et facile à toucher */
 @media (max-width: 768px) {
   .triforce-box {
-    margin-top: 0;
+    margin-top: 4px;
   }
 
   .triforce-tooltip {
     position: static;
     width: 100%;
-    margin-top: 16px;
+    margin-top: 14px;
     transform: none;
   }
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE (MINI-FENÊTRE BAS-GAUCHE — D3.JS v7)
+   GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE (MÉDAILLONS AGRANDIS MOBILE — D3.JS v7)
    ========================================================================== */
 
 const hyruleLocations = [
@@ -18,7 +18,7 @@ const hyruleLocations = [
   },
   {
     id: "chateau",
-    nom: "Château d'hyrule",
+    nom: "Château d'hyrule & place du marché",
     peuple: "Hyliens",
     skulltulas: 4,
     quartsCoeur: 5,
@@ -31,7 +31,7 @@ const hyruleLocations = [
   },
   {
     id: "gerudo",
-    nom: "Forteresse gerudo",
+    nom: "Vallée & forteresse gerudo",
     peuple: "Gerudos",
     skulltulas: 6,
     quartsCoeur: 4,
@@ -57,7 +57,7 @@ const hyruleLocations = [
   },
   {
     id: "zora",
-    nom: "Domaine zora",
+    nom: "Domaine zora & fontaine",
     peuple: "Zoras",
     skulltulas: 4,
     quartsCoeur: 3,
@@ -70,7 +70,7 @@ const hyruleLocations = [
   },
   {
     id: "peril",
-    nom: "Village goron",
+    nom: "Mont du péril & village goron",
     peuple: "Gorons",
     skulltulas: 4,
     quartsCoeur: 2,
@@ -96,7 +96,7 @@ const hyruleLocations = [
   },
   {
     id: "kokiri",
-    nom: "Forêt kokiri",
+    nom: "Forêt kokiri & bois perdus",
     peuple: "Kokiris & Mojos",
     skulltulas: 3,
     quartsCoeur: 1,
@@ -125,9 +125,14 @@ function initCarteChart() {
   const height = 740;
   const maxScore = 15;
 
-  const sizeScale = d3.scaleSqrt()
-    .domain([5, maxScore])
-    .range([42, 68]);
+  function getSizeScale(mobile) {
+    return d3.scaleSqrt()
+      .domain([5, maxScore])
+      .range(mobile ? [62, 96] : [42, 68]);
+  }
+
+  let isMobile = window.innerWidth <= 768;
+  let sizeScale = getSizeScale(isMobile);
 
   const mapWrapper = container.append("div")
     .attr("class", "carte-map-wrapper");
@@ -152,7 +157,7 @@ function initCarteChart() {
     .attr("class", "carte-marker")
     .attr("transform", d => `translate(${d.x}, ${d.y})`);
 
-  markers.append("image")
+  const markerIcons = markers.append("image")
     .attr("class", "carte-marker-icon")
     .attr("href", d => d.icone)
     .attr("x", d => -sizeScale(d.total) / 2)
@@ -166,16 +171,17 @@ function initCarteChart() {
       return `translate(${offset + 8}, ${offset * 0.45})`;
     });
 
-  badgeGroup.append("circle")
+  const badgeCircles = badgeGroup.append("circle")
     .attr("class", "carte-badge-circle")
-    .attr("r", 12);
+    .attr("r", isMobile ? 15 : 12);
 
   badgeGroup.append("text")
     .attr("class", "carte-badge-text")
     .text(d => d.total);
 
+  // Zone tactile élargie pour mobile
   markers.append("circle")
-    .attr("r", 38)
+    .attr("r", 46)
     .attr("fill", "transparent");
 
   // Mini-fenêtre dans le coin bas-gauche de la carte (et sous la carte sur mobile)
@@ -188,7 +194,7 @@ function initCarteChart() {
   const panelHeader = panelTop.append("div");
   panelHeader.append("span")
     .attr("class", "carte-panel-kicker")
-    .text("Cartographie d'Hyrule");
+    .text("Cartographie d'Hyrule (Ocarina of Time)");
 
   const panelTitle = panelHeader.append("h3")
     .attr("class", "carte-panel-title");
@@ -236,7 +242,7 @@ function initCarteChart() {
 
   markers
     .on("mouseenter", function (event, d) {
-      if (window.innerWidth > 640) selectLocation(d);
+      if (window.innerWidth > 768) selectLocation(d);
     })
     .on("touchstart", function (event, d) {
       selectLocation(d);
@@ -244,6 +250,28 @@ function initCarteChart() {
     .on("click", function (event, d) {
       selectLocation(d);
     });
+
+  // Ajuste automatiquement la taille des médaillons si on bascule entre desktop et mobile
+  window.addEventListener("resize", () => {
+    const mobileNow = window.innerWidth <= 768;
+    if (mobileNow !== isMobile) {
+      isMobile = mobileNow;
+      sizeScale = getSizeScale(isMobile);
+
+      markerIcons
+        .attr("x", d => -sizeScale(d.total) / 2)
+        .attr("y", d => -sizeScale(d.total) / 2)
+        .attr("width", d => sizeScale(d.total))
+        .attr("height", d => sizeScale(d.total));
+
+      badgeGroup.attr("transform", d => {
+        const offset = sizeScale(d.total) * 0.42;
+        return `translate(${offset + 8}, ${offset * 0.45})`;
+      });
+
+      badgeCircles.attr("r", isMobile ? 15 : 12);
+    }
+  });
 
   // Affiche Village Cocorico par défaut
   selectLocation(hyruleLocations[0]);

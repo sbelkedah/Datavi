@@ -4,10 +4,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Polices Cinzel locales (dossier fonts/) */
+/* Polices Cinzel locales (dossier ../fonts/) */
 @font-face {
   font-family: 'Cinzel';
-  src: url('fonts/Cinzel-Regular.otf') format('opentype');
+  src: url('../fonts/Cinzel-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -15,7 +15,7 @@
 
 @font-face {
   font-family: 'Cinzel';
-  src: url('fonts/Cinzel-Bold.otf') format('opentype');
+  src: url('../fonts/Cinzel-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -23,7 +23,7 @@
 
 @font-face {
   font-family: 'Cinzel';
-  src: url('fonts/Cinzel-Black.otf') format('opentype');
+  src: url('../fonts/Cinzel-Black.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -31,7 +31,7 @@
 
 @font-face {
   font-family: 'Cinzel Decorative';
-  src: url('fonts/CinzelDecorative-Regular.otf') format('opentype');
+  src: url('../fonts/CinzelDecorative-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -39,7 +39,7 @@
 
 @font-face {
   font-family: 'Cinzel Decorative';
-  src: url('fonts/CinzelDecorative-Bold.otf') format('opentype');
+  src: url('../fonts/CinzelDecorative-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -47,16 +47,16 @@
 
 @font-face {
   font-family: 'Cinzel Decorative';
-  src: url('fonts/CinzelDecorative-Black.otf') format('opentype');
+  src: url('../fonts/CinzelDecorative-Black.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 
-/* Polices décoratives Zelda locales (dossier fonts/) */
+/* Polices décoratives Zelda locales (dossier ../fonts/) */
 @font-face {
   font-family: 'The Wild Breath of Zelda';
-  src: url('fonts/The Wild Breath of Zelda.otf') format('opentype');
+  src: url('../fonts/The Wild Breath of Zelda.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -64,7 +64,7 @@
 
 @font-face {
   font-family: 'Triforce';
-  src: url('fonts/Triforce.ttf') format('truetype');
+  src: url('../fonts/Triforce.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -651,7 +651,7 @@ a {
   }
 
   .navbar-inner {
-    padding: 0 20px 0 4px;
+    padding: 0 8px 0 4px;
   }
 
   .navbar-logo {
@@ -682,6 +682,8 @@ a {
 
   .navbar-burger {
     display: flex;
+    margin-left: auto;
+    padding-right: 4px;
   }
 
   .prologue-grid {

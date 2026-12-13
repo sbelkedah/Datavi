@@ -9,7 +9,7 @@ const ostData = [
     vuesTexte: "11 millions de vues",
     vuesNum: 11,
     annee: 1986,
-    rubis: "images/Rubis/Green_Rupee.webp",
+    rubis: "images/rubis/Green_Rupee.webp",
     yt: "https://www.youtube.com/watch?v=ukfppyAQ2uA"
   },
   {
@@ -18,7 +18,7 @@ const ostData = [
     vuesTexte: "27 millions de vues",
     vuesNum: 27,
     annee: 1998,
-    rubis: "images/Rubis/Gold_Rupee.webp",
+    rubis: "images/rubis/Gold_Rupee.webp",
     yt: "https://youtu.be/0hEYvdMoF2g?si=UcPrLmLbCtMx8QhT"
   },
   {
@@ -27,7 +27,7 @@ const ostData = [
     vuesTexte: "17,5 millions de vues",
     vuesNum: 17.5,
     annee: 2000,
-    rubis: "images/Rubis/Red_Rupee.webp",
+    rubis: "images/rubis/Red_Rupee.webp",
     yt: "https://www.youtube.com/watch?v=V9so9y-8Dgk"
   },
   {
@@ -36,7 +36,7 @@ const ostData = [
     vuesTexte: "7,4 millions de vues",
     vuesNum: 7.4,
     annee: 2011,
-    rubis: "images/Rubis/Purple_Rupee.webp",
+    rubis: "images/rubis/Purple_Rupee.webp",
     yt: "https://www.youtube.com/watch?v=v4ReyoNpyrM"
   },
   {
@@ -45,7 +45,7 @@ const ostData = [
     vuesTexte: "9,4 millions de vues",
     vuesNum: 9.4,
     annee: 2017,
-    rubis: "images/Rubis/Blue_Rupee.webp",
+    rubis: "images/rubis/Blue_Rupee.webp",
     yt: "https://youtu.be/XxT7M47LxwE?si=3brrgZG9ygJdnFe7"
   },
   {
@@ -54,7 +54,7 @@ const ostData = [
     vuesTexte: "4 millions de vues",
     vuesNum: 4,
     annee: 2023,
-    rubis: "images/Rubis/Silver_Rupee.webp",
+    rubis: "images/rubis/Silver_Rupee.webp",
     yt: "https://www.youtube.com/watch?v=DZb4wMnUyKM"
   }
 ];

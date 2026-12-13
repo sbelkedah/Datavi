@@ -726,7 +726,7 @@ a {
   }
 
   .story-banner {
-    height: 165px;
+    height: 135px;
     max-height: none;
     margin-bottom: 36px;
   }
@@ -736,7 +736,7 @@ a {
     height: 100%;
     max-height: none;
     object-fit: cover;
-    object-position: 72% center;
+    object-position: 25% center;
   }
 
   .prologue-section {

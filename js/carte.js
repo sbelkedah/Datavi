@@ -2,6 +2,9 @@
    GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE (MÉDAILLONS AGRANDIS MOBILE — D3.JS v7)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. DONNÉES DES LIEUX D'HYRULE ET COORDONNÉES SUR LA CARTE
+   -------------------------------------------------------------------------- */
 const hyruleLocations = [
   {
     id: "cocorico",
@@ -115,6 +118,9 @@ function formatTitleFirstLetter(str) {
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
+/* --------------------------------------------------------------------------
+   2. CONSTRUCTION DE LA CARTE SVG ET DES MARQUEURS PROPORTIONNELS
+   -------------------------------------------------------------------------- */
 function initCarteChart() {
   const container = d3.select("#carte-chart");
   if (container.empty() || typeof d3 === "undefined") return;
@@ -183,6 +189,9 @@ function initCarteChart() {
     .attr("r", 46)
     .attr("fill", "transparent");
 
+  /* ------------------------------------------------------------------------
+     3. MINI-FENÊTRE DES STATISTIQUES ET ADAPTATION RESPONSIVE
+     ------------------------------------------------------------------------ */
   const panel = container.append("div")
     .attr("class", "carte-panel");
 
@@ -192,7 +201,7 @@ function initCarteChart() {
   const panelHeader = panelTop.append("div");
   panelHeader.append("span")
     .attr("class", "carte-panel-kicker")
-    .text("Cartographie d'Hyrule (Ocarina of Time)");
+    .text("Cartographie d'Hyrule");
 
   const panelTitle = panelHeader.append("h3")
     .attr("class", "carte-panel-title");

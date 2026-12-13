@@ -2,6 +2,9 @@
    GRAPHIQUE 3 : LES THÈMES LES PLUS ÉCOUTÉS (COURBE AUX RUBIS — D3.JS v7)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. DONNÉES DES OST ET LIENS YOUTUBE
+   -------------------------------------------------------------------------- */
 const ostData = [
   {
     titre: "Overworld theme",
@@ -65,6 +68,9 @@ function formatTitleCaseFirstOnly(str) {
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 }
 
+/* --------------------------------------------------------------------------
+   2. CONSTRUCTION DES AXES, DE LA COURBE ET DES RUBIS
+   -------------------------------------------------------------------------- */
 function initOstChart() {
   const container = d3.select("#ost-chart");
   if (container.empty() || typeof d3 === "undefined") return;
@@ -89,7 +95,6 @@ function initOstChart() {
     .attr("role", "img")
     .attr("aria-label", "Courbe des thèmes Zelda les plus écoutés sur YouTube");
 
-  // Graduations horizontales (5M, 10M, 20M, 30M)
   const yTicks = [5, 10, 20, 30];
   yTicks.forEach(val => {
     const y = yScale(val);
@@ -169,25 +174,32 @@ function initOstChart() {
     .attr("class", "ost-connector")
     .attr("d", "");
 
+  const isMobileInit = window.innerWidth <= 768;
+  const rubisW = isMobileInit ? 48 : 34;
+  const rubisH = isMobileInit ? 70 : 50;
+
   const rubisGroups = svg.selectAll("g.ost-rubis-group")
     .data(points)
     .join("g")
     .attr("class", "ost-rubis-group");
 
-  rubisGroups.append("image")
+  const rubisImages = rubisGroups.append("image")
     .attr("class", "ost-rubis")
     .attr("href", d => d.rubis)
-    .attr("x", d => d.cx - 17)
-    .attr("y", d => d.cy - 25)
-    .attr("width", 34)
-    .attr("height", 50);
+    .attr("x", d => d.cx - rubisW / 2)
+    .attr("y", d => d.cy - rubisH / 2)
+    .attr("width", rubisW)
+    .attr("height", rubisH);
 
-  rubisGroups.append("circle")
+  const rubisHitCircles = rubisGroups.append("circle")
     .attr("cx", d => d.cx)
     .attr("cy", d => d.cy)
-    .attr("r", 28)
+    .attr("r", isMobileInit ? 38 : 28)
     .attr("fill", "transparent");
 
+  /* ------------------------------------------------------------------------
+     3. INFOBULLE INTERACTIVE ET ÉCOUTE YOUTUBE
+     ------------------------------------------------------------------------ */
   const tooltip = container.append("div")
     .attr("class", "ost-tooltip is-hidden");
 
@@ -254,6 +266,20 @@ function initOstChart() {
         window.open(d.yt, "_blank", "noopener,noreferrer");
       }
     });
+
+  window.addEventListener("resize", () => {
+    const mobileNow = window.innerWidth <= 768;
+    const w = mobileNow ? 48 : 34;
+    const h = mobileNow ? 70 : 50;
+
+    rubisImages
+      .attr("x", d => d.cx - w / 2)
+      .attr("y", d => d.cy - h / 2)
+      .attr("width", w)
+      .attr("height", h);
+
+    rubisHitCircles.attr("r", mobileNow ? 38 : 28);
+  });
 
   if (window.innerWidth <= 768) {
     selectRubis(points[1]);

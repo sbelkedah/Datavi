@@ -2,6 +2,9 @@
    GRAPHIQUE 2 : PYRAMIDE TRIFORCE (RESPONSIVE MOBILE TACTILE — D3.JS v7)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. DONNÉES DES DURÉES DE VIE ET GÉOMÉTRIE DE LA TRIFORCE
+   -------------------------------------------------------------------------- */
 const baseLogo = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 
 const jeuxTriforce = [
@@ -28,6 +31,9 @@ function createTrapezePath(sx, sy, y1, y2, extraPad = 0) {
   return `M ${sx - w1} ${y1} L ${sx + w1} ${y1} L ${sx + w2} ${y2} L ${sx - w2} ${y2} Z`;
 }
 
+/* --------------------------------------------------------------------------
+   2. INITIALISATION DU SVG D3.JS ET DE LA PYRAMIDE
+   -------------------------------------------------------------------------- */
 function initTriforceChart() {
   const container = d3.select("#triforce-chart");
   if (container.empty() || typeof d3 === "undefined") return;
@@ -37,10 +43,10 @@ function initTriforceChart() {
   const isMobileInit = window.innerWidth <= 768;
   const centerX = 550;
   const topY = 84;
-  const topStep = 32;                   
-  const midY = topY + 6 * topStep;      
-  const botStep = 192 / 7;              
-  const halfBase = 6 * topStep * RATIO; 
+  const topStep = 32;
+  const midY = topY + 6 * topStep;
+  const botStep = 192 / 7;
+  const halfBase = 6 * topStep * RATIO;
 
   const data = jeuxTriforce.map((jeu, i) => {
     const isTop = i < 6;
@@ -79,7 +85,6 @@ function initTriforceChart() {
     }
   });
 
-  // Sur mobile, recadre le viewBox autour de la Triforce pour qu'elle prenne toute la largeur
   const svg = container.append("svg")
     .attr("class", "triforce-svg")
     .attr("viewBox", isMobileInit ? "240 -25 620 535" : "0 0 1100 535")
@@ -130,6 +135,9 @@ function initTriforceChart() {
     .attr("d", d => d.hitPath)
     .attr("fill", "transparent");
 
+  /* ------------------------------------------------------------------------
+     3. INFOBULLE, CONNECTEUR ET INTERACTIONS UTILISATEUR
+     ------------------------------------------------------------------------ */
   const connectorLine = svg.append("line")
     .attr("x1", 265)
     .attr("y1", 160)

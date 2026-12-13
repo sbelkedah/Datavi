@@ -2,6 +2,9 @@
    GRAPHIQUE 1 : BAR CHART RACE — ÉVOLUTION DES VENTES CUMULÉES (PC & MOBILE)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. CONTENEUR DU GRAPHIQUE
+   -------------------------------------------------------------------------- */
 #ventes {
   scroll-margin-top: 84px;
   background: transparent;
@@ -29,6 +32,9 @@
   overflow: visible;
 }
 
+/* --------------------------------------------------------------------------
+   2. BOUTONS DE CONTRÔLE (LECTURE, PAUSE, REJOUER)
+   -------------------------------------------------------------------------- */
 .sales-controls {
   display: inline-flex;
   justify-content: center;
@@ -72,7 +78,9 @@
   box-shadow: 0 2px 10px rgba(230, 194, 128, 0.35);
 }
 
-/* Axe supérieur doré (Police Cinzel) */
+/* --------------------------------------------------------------------------
+   3. AXE, BARRES ET TYPOGRAPHIE D3.JS
+   -------------------------------------------------------------------------- */
 .sales-axis path.domain {
   stroke: var(--gold-primary, #E6C280);
   stroke-width: 2px;
@@ -125,6 +133,9 @@
   pointer-events: none;
 }
 
+/* --------------------------------------------------------------------------
+   4. ADAPTATION MOBILE
+   -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   #ventes {
     scroll-margin-top: 70px;

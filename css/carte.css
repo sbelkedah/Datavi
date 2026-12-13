@@ -2,12 +2,22 @@
    GRAPHIQUE 4 : CARTOGRAPHIE D'HYRULE (DESKTOP FLOTTANT & MOBILE ESPACÉ)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. CONTENEUR DE LA CARTE PARCHEMIN
+   -------------------------------------------------------------------------- */
 #cartographie {
   scroll-margin-top: 72px;
 }
 
 #cartographie .section-header {
-  margin-bottom: 14px;
+  max-width: 1120px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 992px) {
+  #cartographie .section-subtitle {
+    white-space: nowrap;
+  }
 }
 
 .carte-box {
@@ -17,21 +27,9 @@
   margin: 0 auto;
 }
 
-.carte-map-wrapper {
-  position: relative;
-  width: 100%;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
-}
-
-.carte-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  touch-action: manipulation;
-}
-
+/* --------------------------------------------------------------------------
+   2. MARQUEURS DES MÉDAILLONS ET PASTILLES CHIFFRÉES
+   -------------------------------------------------------------------------- */
 .carte-marker {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -72,7 +70,9 @@
   pointer-events: none;
 }
 
-/* Mini-fenêtre compacte dans le coin bas-gauche (desktop) */
+/* --------------------------------------------------------------------------
+   3. MINI-FENÊTRE FLOTTANTE DES STATISTIQUES DU LIEU
+   -------------------------------------------------------------------------- */
 .carte-panel {
   position: absolute;
   bottom: 14px;
@@ -199,17 +199,19 @@
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 
-/* Adaptation mobile : espace agrandi entre la carte et la fiche */
+/* --------------------------------------------------------------------------
+   4. ADAPTATION MOBILE
+   -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
+  #cartographie .section-header {
+    margin-bottom: 24px;
+  }
+
   .carte-box {
     max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 24px;
-  }
-
-  .carte-badge-text {
-    font-size: 13px;
   }
 
   .carte-panel {

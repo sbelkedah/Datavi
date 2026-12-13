@@ -1,7 +1,10 @@
 /* ==========================================================================
-   GRAPHIQUE 1 : D3 BAR CHART RACE (@d3/bar-chart-race ADAPTÉ MAQUETTE ZELDA)
+   GRAPHIQUE 1 : D3 BAR CHART RACE
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. DONNÉES DES JEUX ET PARAMÈTRES DE L'ANIMATION
+   -------------------------------------------------------------------------- */
 const zeldaGames = [
   { name: "The Legend of Zelda", shortName: "The Legend of Zelda", year: 1986, totalSales: 6.51, color: "#B8933E" },
   { name: "The Legend of Zelda II", shortName: "Zelda II", year: 1987, totalSales: 4.38, color: "#9E4442" },
@@ -28,6 +31,9 @@ const endYear = 2026;
 const k = 10;
 const frameDuration = 160;
 
+/* --------------------------------------------------------------------------
+   2. CALCUL DES COURBES DE VENTES ET INTERPOLATION DES IMAGES CLÉS
+   -------------------------------------------------------------------------- */
 function getYearlySales(game, year) {
   if (year < game.year) return 0;
   const age = year - game.year;
@@ -86,6 +92,9 @@ function formatFrenchMillions(val) {
   return val.toFixed(2).replace(".", ",") + " M";
 }
 
+/* --------------------------------------------------------------------------
+   3. CONSTRUCTION DU SVG D3.JS ET RENDU DYNAMIQUE
+   -------------------------------------------------------------------------- */
 const chartContainer = document.getElementById("sales-chart");
 const playBtn = document.getElementById("playBtn");
 const pauseBtn = document.getElementById("pauseBtn");
@@ -328,6 +337,9 @@ if (chartContainer) {
     };
   }
 
+  /* ------------------------------------------------------------------------
+     4. CONTRÔLES DE LECTURE, PAUSE ET REDIMENSIONNEMENT
+     ------------------------------------------------------------------------ */
   function renderKeyframe(idx, animDuration = frameDuration) {
     const frame = keyframes[idx];
     if (!frame) return;

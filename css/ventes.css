@@ -6,7 +6,6 @@
    1. CONTENEUR DU GRAPHIQUE
    -------------------------------------------------------------------------- */
 #ventes {
-  scroll-margin-top: 84px;
   background: transparent;
 }
 
@@ -137,10 +136,6 @@
    4. ADAPTATION MOBILE
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-  #ventes {
-    scroll-margin-top: 70px;
-  }
-
   .sales-race-box {
     text-align: center;
   }

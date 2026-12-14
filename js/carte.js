@@ -8,7 +8,7 @@
 const hyruleLocations = [
   {
     id: "cocorico",
-    nom: "Village cocorico",
+    nom: "Village Cocorico",
     peuple: "Sheikahs & Hyliens",
     skulltulas: 8,
     quartsCoeur: 4,
@@ -21,7 +21,7 @@ const hyruleLocations = [
   },
   {
     id: "chateau",
-    nom: "Château d'hyrule",
+    nom: "Château d'Hyrule",
     peuple: "Hyliens",
     skulltulas: 4,
     quartsCoeur: 5,
@@ -34,7 +34,7 @@ const hyruleLocations = [
   },
   {
     id: "gerudo",
-    nom: "Forteresse gerudo",
+    nom: "Forteresse Gerudo",
     peuple: "Gerudos",
     skulltulas: 6,
     quartsCoeur: 4,
@@ -47,7 +47,7 @@ const hyruleLocations = [
   },
   {
     id: "hylia",
-    nom: "Lac hylia",
+    nom: "Lac Hylia",
     peuple: "Hyliens & Scientifique",
     skulltulas: 5,
     quartsCoeur: 3,
@@ -60,7 +60,7 @@ const hyruleLocations = [
   },
   {
     id: "zora",
-    nom: "Domaine zora",
+    nom: "Domaine Zora",
     peuple: "Zoras",
     skulltulas: 4,
     quartsCoeur: 3,
@@ -73,7 +73,7 @@ const hyruleLocations = [
   },
   {
     id: "peril",
-    nom: "Village goron",
+    nom: "Village Goron",
     peuple: "Gorons",
     skulltulas: 4,
     quartsCoeur: 2,
@@ -86,7 +86,7 @@ const hyruleLocations = [
   },
   {
     id: "lonlon",
-    nom: "Ranch lon lon",
+    nom: "Ranch Lon Lon",
     peuple: "Hyliens (Talon & Malon)",
     skulltulas: 4,
     quartsCoeur: 1,
@@ -99,7 +99,7 @@ const hyruleLocations = [
   },
   {
     id: "kokiri",
-    nom: "Forêt kokiri",
+    nom: "Forêt Kokiri",
     peuple: "Kokiris & Mojos",
     skulltulas: 3,
     quartsCoeur: 1,
@@ -111,12 +111,6 @@ const hyruleLocations = [
     y: 558
   }
 ];
-
-function formatTitleFirstLetter(str) {
-  if (!str) return "";
-  const lower = str.toLowerCase();
-  return lower.charAt(0).toUpperCase() + lower.slice(1);
-}
 
 /* --------------------------------------------------------------------------
    2. CONSTRUCTION DE LA CARTE SVG ET DES MARQUEURS PROPORTIONNELS
@@ -230,7 +224,7 @@ function initCarteChart() {
   function selectLocation(d) {
     markers.classed("is-active", item => item.id === d.id);
 
-    panelTitle.text(formatTitleFirstLetter(d.nom));
+    panelTitle.text(d.nom);
     panelEmblemImg.attr("src", d.icone).attr("alt", d.nom);
     panelEmblem.style("border-color", d.couleur);
     panel.style("border-color", d.couleur);

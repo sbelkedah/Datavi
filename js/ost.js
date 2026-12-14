@@ -175,8 +175,8 @@ function initOstChart() {
     .attr("d", "");
 
   const isMobileInit = window.innerWidth <= 768;
-  const rubisW = isMobileInit ? 48 : 34;
-  const rubisH = isMobileInit ? 70 : 50;
+  const rubisW = isMobileInit ? 56 : 44;
+  const rubisH = isMobileInit ? 82 : 64;
 
   const rubisGroups = svg.selectAll("g.ost-rubis-group")
     .data(points)
@@ -194,7 +194,7 @@ function initOstChart() {
   const rubisHitCircles = rubisGroups.append("circle")
     .attr("cx", d => d.cx)
     .attr("cy", d => d.cy)
-    .attr("r", isMobileInit ? 38 : 28)
+    .attr("r", isMobileInit ? 44 : 34)
     .attr("fill", "transparent");
 
   /* ------------------------------------------------------------------------
@@ -219,10 +219,7 @@ function initOstChart() {
     .attr("rel", "noopener noreferrer")
     .html("▶ Écouter sur YouTube");
 
-  let activeItem = null;
-
   function selectRubis(d) {
-    activeItem = d;
     rubisGroups.classed("is-active", item => item.index === d.index);
 
     tooltipTitle.text(d.titreFormate);
@@ -234,9 +231,9 @@ function initOstChart() {
 
     if (window.innerWidth > 768) {
       if (d.cx < 415) {
-        connector.attr("d", `M ${d.cx} ${d.cy - 26} L ${d.cx} 65 L 415 65`);
+        connector.attr("d", `M ${d.cx} ${d.cy - 34} L ${d.cx} 65 L 415 65`);
       } else {
-        connector.attr("d", `M ${d.cx} ${d.cy - 26} L ${d.cx} 124`);
+        connector.attr("d", `M ${d.cx} ${d.cy - 34} L ${d.cx} 124`);
       }
     } else {
       connector.attr("d", "");
@@ -245,7 +242,6 @@ function initOstChart() {
 
   function resetRubis() {
     if (window.innerWidth <= 768) return;
-    activeItem = null;
     rubisGroups.classed("is-active", false);
     tooltip.classed("is-hidden", true);
     connector.attr("d", "");
@@ -269,8 +265,8 @@ function initOstChart() {
 
   window.addEventListener("resize", () => {
     const mobileNow = window.innerWidth <= 768;
-    const w = mobileNow ? 48 : 34;
-    const h = mobileNow ? 70 : 50;
+    const w = mobileNow ? 56 : 44;
+    const h = mobileNow ? 82 : 64;
 
     rubisImages
       .attr("x", d => d.cx - w / 2)
@@ -278,7 +274,7 @@ function initOstChart() {
       .attr("width", w)
       .attr("height", h);
 
-    rubisHitCircles.attr("r", mobileNow ? 38 : 28);
+    rubisHitCircles.attr("r", mobileNow ? 44 : 34);
   });
 
   if (window.innerWidth <= 768) {

@@ -5,16 +5,12 @@
 /* --------------------------------------------------------------------------
    1. CONTENEUR DE LA CARTE PARCHEMIN
    -------------------------------------------------------------------------- */
-#cartographie {
-  scroll-margin-top: 72px;
-}
-
 #cartographie .section-header {
   max-width: 1120px;
   margin-bottom: 32px;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1120px) {
   #cartographie .section-subtitle {
     white-space: nowrap;
   }

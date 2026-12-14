@@ -1,4 +1,4 @@
-# The Legend of Data — Datavi (1986–2026)
+# The Legend of Data - Datavi (1986–2026)
 
 > **Projet universitaire — SAÉ 3.03 : Concevoir des visualisations de données**  
 > **BUT Métiers du Multimédia et de l'Internet (MMI)** — IUT de Marne-la-Vallée (Université Gustave Eiffel)

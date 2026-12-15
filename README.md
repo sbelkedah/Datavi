@@ -1,7 +1,7 @@
 # The Legend of Data - Datavi (1986–2026)
 
-> **Projet universitaire — SAÉ 3.03 : Concevoir des visualisations de données**  
-> **BUT Métiers du Multimédia et de l'Internet (MMI)** — IUT de Marne-la-Vallée (Université Gustave Eiffel)
+> **Projet universitaire - SAÉ 3.03 : Concevoir des visualisations de données**  
+> **BUT Métiers du Multimédia et de l'Internet (MMI)** - IUT de Marne-la-Vallée (Université Gustave Eiffel)
 
 **Site en ligne (GitHub Pages) :** [https://sbelkedah.github.io/Datavi/](https://sbelkedah.github.io/Datavi/)
 
@@ -17,7 +17,7 @@ Depuis le premier épisode sur NES en 1986 jusqu'aux mondes ouverts contemporain
 
 ## Les 4 visualisations interactives
 
-### 1. Évolution des ventes cumulées (1986–2026) — *Bar Chart Race*
+### 1. Évolution des ventes cumulées (1986–2026) - *Bar Chart Race*
 * **Fichiers :** `js/ventes.js` · `css/ventes.css`
 * **Type de visualisation :** Course de barres horizontales animée (top 11 des opus majeurs, en millions d'unités vendues).
 * **Interactivité & Fonctionnalités :**
@@ -25,21 +25,21 @@ Depuis le premier épisode sur NES en 1986 jusqu'aux mondes ouverts contemporain
   * Contrôles interactifs (**Lecture**, **Pause**, **Rejouer**) et recalcul automatique à la volée lors du redimensionnement de la fenêtre (`ResizeObserver`).
   * Adaptation mobile avec noms raccourcis et repositionnement intelligent des étiquettes chiffrées.
 
-### 2. Durée de vie des jeux Zelda — *Pyramide Triforce*
+### 2. Durée de vie des jeux Zelda - *Pyramide Triforce*
 * **Fichiers :** `js/triforce.js` · `css/triforce.css`
 * **Type de visualisation :** Pyramide géométrique vectorielle inspirée de la Triforce classant 13 épisodes majeurs selon la durée de leur histoire principale (de 8 h pour le premier opus à 59 h pour *Tears of the Kingdom*).
 * **Interactivité & Fonctionnalités :**
   * Survol (desktop) ou toucher (mobile) d'un palier mettant en surbrillance le fragment correspondant et affichant le logo officiel du jeu ainsi que sa durée exacte.
   * Recadrage dynamique du `viewBox` SVG sur smartphone pour maximiser la lisibilité et élargissement des zones tactiles sur les paliers supérieurs.
 
-### 3. Les thèmes les plus écoutés (Bande-son) — *Courbe chronologique aux Rubis*
+### 3. Les thèmes les plus écoutés (Bande-son) - *Courbe chronologique aux Rubis*
 * **Fichiers :** `js/ost.js` · `css/ost.css`
 * **Type de visualisation :** Courbe d'évolution chronologique des morceaux emblématiques de la saga selon leur popularité (en millions d'écoutes), ponctuée de Rubis colorés.
 * **Interactivité & Fonctionnalités :**
   * Chaque Rubis représente un thème culte (*Overworld Theme*, *Gerudo Valley*, *Lost Woods*, *Ballad of the Goddess*, *Kass Theme*, *Colgera Battle*).
   * Affichage d'une fiche détaillée avec lien direct vers l'écoute sur **YouTube** (et ouverture directe au clic sur ordinateur).
 
-### 4. Cartographie d'Hyrule — *Symboles proportionnels*
+### 4. Cartographie d'Hyrule - *Symboles proportionnels*
 * **Fichiers :** `js/carte.js` · `css/carte.css`
 * **Type de visualisation :** Carte interactive d'Hyrule (*Ocarina of Time*) associant 8 lieux emblématiques aux Médaillons des Sages et objets iconiques.
 * **Interactivité & Fonctionnalités :**
